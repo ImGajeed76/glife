@@ -1,0 +1,11 @@
+# Compiled binary
+/glife
+
+# Local scratch / working files
+/tmp/
+
+# Go build & test artifacts
+*.test
+*.out
+/dist/
+/coverage.out
