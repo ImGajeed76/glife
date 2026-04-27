@@ -15,7 +15,7 @@ go build -o glife ./...
 ## Run
 
 ```
-./glife                                       # random start, 10 fps
+./glife                                       # random start, 20 fps
 ./glife --pattern=gosper --fps=20 --theme=matrix
 ./glife --fps=0 --pattern=empty               # start paused, draw with the mouse
 ```
@@ -40,7 +40,7 @@ go build -o glife ./...
 ## Flags
 
 ```
---fps=N            Simulation ticks/sec (0 = paused, max 120). Default 10.
+--fps=N            Simulation ticks/sec (0 = paused, max 120). Default 20.
 --density=F        Initial random density (0.0–1.0). Default 0.3.
 --seed=N           Random seed (0 = from clock).
 --pattern=NAME     random | empty | glider | gosper | acorn | rpentomino | pulsar

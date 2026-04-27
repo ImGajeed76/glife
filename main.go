@@ -70,7 +70,7 @@ func (a *App) togglePause() {
 	if a.paused() {
 		if a.Fps == 0 {
 			if a.lastFps == 0 {
-				a.lastFps = 10
+				a.lastFps = 20
 			}
 			a.Fps = a.lastFps
 		}
@@ -88,7 +88,7 @@ func main() {
 
 func run() int {
 	var (
-		fpsFlag          = flag.Int("fps", 10, "simulation ticks per second (0 = paused, max 120)")
+		fpsFlag          = flag.Int("fps", 20, "simulation ticks per second (0 = paused, max 120)")
 		densityFlag      = flag.Float64("density", 0.3, "initial random density (0.0 - 1.0)")
 		seedFlag         = flag.Int64("seed", 0, "random seed (0 = from clock)")
 		patternFlag      = flag.String("pattern", "random", "initial pattern: random, empty, glider, gosper, acorn, rpentomino, pulsar")
