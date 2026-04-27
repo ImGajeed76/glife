@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/gdamore/tcell/v2"
+	"github.com/gdamore/tcell/v3"
 )
 
 // handleKey processes keyboard events. Returns true if the app should quit.
@@ -12,7 +12,7 @@ func (a *App) handleKey(ev *tcell.EventKey) bool {
 			a.ShowHelp = false
 			return false
 		}
-		if ev.Rune() == '?' {
+		if ev.Str() == "?" {
 			a.ShowHelp = false
 			return false
 		}
@@ -20,7 +20,7 @@ func (a *App) handleKey(ev *tcell.EventKey) bool {
 		if ev.Key() == tcell.KeyCtrlC {
 			return true
 		}
-		if ev.Rune() == 'q' {
+		if ev.Str() == "q" {
 			return true
 		}
 		return false
@@ -55,36 +55,36 @@ func (a *App) handleKey(ev *tcell.EventKey) bool {
 		return false
 	}
 
-	switch ev.Rune() {
-	case ' ':
+	switch ev.Str() {
+	case " ":
 		a.togglePause()
-	case 'q':
+	case "q":
 		return true
-	case 'w':
+	case "w":
 		a.CamY -= 8
-	case 'a':
+	case "a":
 		a.CamX -= 8
-	case 's':
+	case "s":
 		a.CamY += 8
-	case 'd':
+	case "d":
 		a.CamX += 8
-	case 'W':
+	case "W":
 		a.CamY -= 64
-	case 'A':
+	case "A":
 		a.CamX -= 64
-	case 'S':
+	case "S":
 		a.CamY += 64
-	case 'D':
+	case "D":
 		a.CamX += 64
-	case 'h', 'H':
+	case "h", "H":
 		a.CamX, a.CamY = 0, 0
-	case 'r', 'R':
+	case "r", "R":
 		a.randomizeViewport()
-	case 'c', 'C':
+	case "c", "C":
 		a.World.Clear()
-	case 'g', 'G':
+	case "g", "G":
 		a.ShowGrid = !a.ShowGrid
-	case '?':
+	case "?":
 		a.ShowHelp = true
 	}
 	return false

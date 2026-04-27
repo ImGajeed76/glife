@@ -7,7 +7,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/gdamore/tcell/v2"
+	"github.com/gdamore/tcell/v3"
 )
 
 // App bundles the mutable state that both the event loop and render code touch.
@@ -178,7 +178,7 @@ func run() int {
 
 	screen.SetStyle(tcell.StyleDefault.Foreground(theme.Fg).Background(theme.Bg))
 	if !app.NoMouse {
-		screen.EnableMouse(tcell.MouseButtonEvents, tcell.MouseDragEvents)
+		mouseFlags := []tcell.MouseFlags{tcell.MouseButtonEvents, tcell.MouseDragEvents}
 
 		if !*noPixelMouseFlag {
 			cellW, cellH, ok := 0, 0, false
@@ -196,10 +196,10 @@ func run() int {
 				app.PixelMouse = true
 				app.CellWpx = cellW
 				app.CellHpx = cellH
-				enablePixelMouse()
-				defer disablePixelMouse()
+				mouseFlags = append(mouseFlags, tcell.MousePixelEvents)
 			}
 		}
+		screen.EnableMouse(mouseFlags...)
 	}
 	screen.EnablePaste()
 	screen.Clear()
@@ -239,8 +239,8 @@ func run() int {
 	renderer.Draw(app)
 
 	for {
-		ev := screen.PollEvent()
-		if ev == nil {
+		ev, ok := <-screen.EventQ()
+		if !ok {
 			return 0
 		}
 		switch ev := ev.(type) {
@@ -295,7 +295,11 @@ func simLoop(s tcell.Screen, fpsChan <-chan int, done <-chan struct{}) {
 				tickC = ticker.C
 			}
 		case <-tickC:
-			_ = s.PostEvent(tickEvent{t: time.Now()})
+			select {
+			case s.EventQ() <- tickEvent{t: time.Now()}:
+			case <-done:
+				return
+			}
 		}
 	}
 }
