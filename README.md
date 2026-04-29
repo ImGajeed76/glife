@@ -7,6 +7,14 @@ cursor resolves to the individual dot it's over, not the whole cell.
 ## Install
 
 ```
+go install github.com/ImGajeed76/glife@latest
+```
+
+Requires Go 1.25+. The binary lands in `$(go env GOBIN)` (or `$(go env GOPATH)/bin`); make sure that's on your `PATH`.
+
+Or build from source:
+
+```
 git clone https://github.com/ImGajeed76/glife
 cd glife
 go build -o glife ./...
@@ -15,9 +23,9 @@ go build -o glife ./...
 ## Run
 
 ```
-./glife                                       # random start, 20 fps
-./glife --pattern=gosper --fps=20 --theme=matrix
-./glife --fps=0 --pattern=empty               # start paused, draw with the mouse
+glife                                       # random start, 20 fps
+glife --pattern=gosper --fps=20 --theme=matrix
+glife --fps=0 --pattern=empty               # start paused, draw with the mouse
 ```
 
 ## Controls
@@ -67,16 +75,13 @@ go build -o glife ./...
   VS Code integrated, Alacritty, Ghostty. Falls back to cell-level mouse
   (tmux, older terminals).
 
-## Patched tcell
+## tcell pixel mouse support
 
-`glife` ships a minimally patched copy of
-[tcell](https://github.com/gdamore/tcell) in `third_party/tcell/`, wired in
-via `replace` in `go.mod`. Upstream clips mouse coordinates to the
-cell-based screen size, which destroys pixel-mode coords before the app
-sees them; the patch comments out that single clip call in `tscreen.go`.
-
-tcell remains under its original Apache 2.0 license — see
-`third_party/tcell/LICENSE`.
+Sub-cell mouse precision relies on the `MousePixelEvents` flag in
+[tcell](https://github.com/gdamore/tcell) v3, contributed upstream in
+[gdamore/tcell#1077](https://github.com/gdamore/tcell/pull/1077). `glife`
+previously carried a vendored fork; that fork has been removed and the
+project now depends on upstream tcell directly.
 
 ## About
 

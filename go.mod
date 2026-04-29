@@ -1,4 +1,4 @@
-module glife
+module github.com/ImGajeed76/glife
 
 go 1.25.0
 
