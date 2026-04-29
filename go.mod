@@ -3,7 +3,7 @@ module glife
 go 1.25.0
 
 require (
-	github.com/gdamore/tcell/v3 v3.0.0
+	github.com/gdamore/tcell/v3 v3.3.1-0.20260429035323-91fb03587541
 	golang.org/x/sys v0.43.0
 )
 
